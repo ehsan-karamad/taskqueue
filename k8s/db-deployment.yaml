@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sql-db-deployment
+  labels:
+    app: sql-db
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sql-db
+  template:
+    metadata:
+      labels:
+        app: sql-db
+    spec:
+      containers:
+      - name: postgres-container
+        # Using the lightweight Alpine variant
+        image: postgres:16-alpine 
+        ports:
+        - containerPort: 5432
+        env:
+        # These environment variables configure the database instance
+        - name: POSTGRES_DB
+          value: "taskqueuedb"
+        - name: POSTGRES_USER
+          value: "user"
+        - name: POSTGRES_PASSWORD
+          value: "password"
+        # Readiness Probe: Ensure the database is actually ready to accept connections
+        readinessProbe:
+          exec:
+            command: ["pg_isready", "-U", "user", "-d", "taskqueuedb"]
+          initialDelaySeconds: 10
+          periodSeconds: 5

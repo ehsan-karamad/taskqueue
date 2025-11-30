@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: executor-service
+spec:
+  selector:
+    app: executor
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8081
+  type: ClusterIP

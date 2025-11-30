@@ -1,0 +1,17 @@
+cluster:
+  enabled: true
+  ports:
+    cluster: 6379
+  externalAccess:
+    enabled: false
+replica:
+  replicaCount: 3
+master:
+  masterCount: 3
+auth:
+  enabled: false
+  password: ""
+metrics:
+  enabled: false
+  service:
+    type: ClusterIP

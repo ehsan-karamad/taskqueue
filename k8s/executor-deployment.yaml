@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: executor-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: executor
+  template:
+    metadata:
+      labels:
+        app: executor
+    spec:
+      containers:
+        - name: executor
+          image: taskqueue-executor
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: DB_HOST
+              value: "sql-db-service"
+            - name: REDIS_CLUSTER_HOSTS
+              value: "redis-cluster-headless:6379"
